@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HJ COMMAND DECK v4.2 PRO — Unified SOC Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark-soc">
+  <!-- Subtle Diagonal HJ Watermark Layer (Canvas only, excluded from code/raw JSON/alert rows) -->
+  <div class="hj-watermark-layer" id="hjWatermarkLayer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-lockup" title="HJ SOC Platform — 100% Offline Deterministic Engine">
+          <svg class="hj-hex-logo" viewBox="0 0 40 44" width="32" height="35" aria-hidden="true">
+            <defs>
+              <linearGradient id="hjGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#1D4ED8" />
+              </linearGradient>
+            </defs>
+            <polygon points="20,2 38,11 38,31 20,42 2,31 2,11" fill="#0F172A" stroke="url(#hjGrad)" stroke-width="2.4"/>
+            <text x="20" y="26.5" text-anchor="middle" fill="#E6EDF7" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="14" letter-spacing="0.5">HJ</text>
+          </svg>
+          <div class="brand-titles">
+            <div class="brand-title-row">
+              <span class="brand-name">HJ COMMAND DECK</span>
+              <span class="badge-pro">v4.2 PRO</span>
+              <span class="badge-live"><span class="pulse-dot"></span> OFFLINE ENGINE</span>
+            </div>
+            <div class="brand-sub">Unified SIEM · EDR/XDR · SOAR · NDR/PCAP · TI/VM · Deception · BAS</div>
+          </div>
+        </div>
+
+        <div class="tenant-picker">
+          <label for="tenantSelect" class="sr-only">Environment / Tenant</label>
+          <select id="tenantSelect" class="select-control">
+            <option value="global">Global Enterprise / Tenant-01</option>
+            <option value="prod-us">Prod-US-East-01 (Cloud + EDR)</option>
+            <option value="eu-pci">EU-Regulated-PCI (Hybrid On-Prem)</option>
+            <option value="ot-plant">OT-ICS-Plant-02 (Agentless + NDR)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="global-search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="globalSearchInput" type="text" placeholder="Search alerts, IOCs, CVEs, IPs, hostnames, MITRE TTPs..." autocomplete="off" />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="time-range-wrap">
+          <select id="timeRangeSelect" class="select-control">
+            <option value="24h">Last 24 Hours (UTC)</option>
+            <option value="7d">Last 7 Days (UTC)</option>
+            <option value="30d">Last 30 Days (UTC)</option>
+            <option value="180d">180-Day CERT-In Window</option>
+          </select>
+          <button id="btnSimulatePulse" class="icon-btn" title="Simulate New Telemetry Pulse (Local Deterministic Event)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+        </div>
+
+        <button id="btnAlertBell" class="icon-btn has-dot" title="Active Critical Alerts & Deception Tripwires">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-count" id="bellCount">4</span>
+        </button>
+
+        <button id="btnGapQuick" class="icon-btn" title="Gap & Blind-Spot Coverage Center">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </button>
+
+        <button id="btnToggleInspector" class="icon-btn active" title="Toggle Right Inspector Drawer">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#10B981" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </button>
+
+        <button id="btnQuickHelp" class="icon-btn" title="Quick Start Guide & Keyboard Shortcuts (?)">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+
+        <div class="analyst-chip" title="Shift Alpha Lead — Zero External API Mode">
+          <div class="avatar-circle">HS</div>
+          <div class="analyst-meta">
+            <span class="analyst-label">Analyst L2</span>
+            <span class="analyst-name" id="analystDisplayName">H. Sharma</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN 3-ZONE BODY -->
+    <div class="main-body">
+      <!-- LEFT NAV RAIL -->
+      <nav class="left-rail" aria-label="SOC Modules">
+        <div class="nav-group">
+          <button class="nav-item active" data-view="dash" title="Command Deck (SIEM + KPI + MITRE)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Dash</span>
+          </button>
+          <button class="nav-item" data-view="hunt" title="Alerts & Query Studio (SPL / KQL / YARA-L / AQL / ES|QL)">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+            <span>Hunt</span>
+          </button>
+          <button class="nav-item" data-view="storyline" title="Attack Storyline & EDR/XDR Process Graph">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7.2 10.7 15.8M16.7 7.2 13.3 15.8M7.5 6h9"/></svg>
+            <span>Storyline</span>
+          </button>
+          <button class="nav-item" data-view="cases" title="SOAR Playbooks & Case Management">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span>Cases</span>
+          </button>
+          <button class="nav-item" data-view="ndr" title="Network / NDR & Wireshark Packet Forensics">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>NDR/PCAP</span>
+          </button>
+          <button class="nav-item" data-view="tivm" title="Threat Intelligence & Vulnerability Management">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span>TI / VM</span>
+          </button>
+          <button class="nav-item" data-view="assets" title="Assets, CMDB, Deception Honeypots, BAS & Gap Coverage">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg>
+            <span>Assets/Gaps</span>
+          </button>
+          <button class="nav-item" data-view="reports" title="Executive Brief, Shift Handover & DFIR Exports">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Reports</span>
+          </button>
+        </div>
+
+        <div class="nav-group nav-bottom">
+          <button class="nav-item" data-view="settings" title="Settings, Retention & Cost Estimator, Cross-Stack Matrix">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Admin</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- PRIMARY WORKSPACE -->
+      <main class="workspace" id="workspace">
+        <!-- Dynamically rendered by app.js -->
+      </main>
+
+      <!-- RIGHT INSPECTOR DRAWER -->
+      <aside class="right-inspector" id="rightInspector">
+        <!-- Dynamically rendered by app.js -->
+      </aside>
+    </div>
+
+    <!-- BOTTOM STATUS BAR -->
+    <footer class="bottom-bar">
+      <div class="status-items">
+        <span class="status-item"><span class="status-dot green"></span> SENSOR HEALTH: <strong id="footerSensorHealth">98.6% (14,204 Connected Agents)</strong></span>
+        <span class="status-sep">|</span>
+        <span class="status-item">INGEST RATE: <strong id="footerIngestEps">14,820 EPS (1.92 TB/day)</strong></span>
+        <span class="status-sep">|</span>
+        <span class="status-item">RETENTION: <strong id="footerRetention">180d Hot (CERT-In Compliant) · 74.2% Storage</strong></span>
+        <span class="status-sep">|</span>
+        <span class="status-item">DECEPTION: <strong id="footerDeception">12 Decoys Armed</strong></span>
+      </div>
+      <div class="status-right">
+        <span class="status-item" id="footerHandover">SHIFT HANDOVER: Tier 1 → Tier 2 Active</span>
+        <span class="status-sep">|</span>
+        <span class="status-item mono" id="utcClock">Current UTC: --:--:--</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL FOR MANDATORY DECISION LOG / SOAR APPROVAL / NOTIFICATION -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
